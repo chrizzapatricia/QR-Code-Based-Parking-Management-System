@@ -1,0 +1,90 @@
+{
+  "vehicles": [
+    {
+      "id": "V-2024-001",
+      "plateNumber": "ABC 1234",
+      "ownerName": "Juan dela Cruz",
+      "ownerType": "Student",
+      "studentId": "2021-00123",
+      "vehicleType": "Motorcycle",
+      "contactNumber": "09171234567",
+      "qrCode": "QR-V-2024-001",
+      "registeredAt": "2024-01-15T08:00:00.000Z",
+      "status": "Active"
+    },
+    {
+      "id": "V-2024-002",
+      "plateNumber": "XYZ 5678",
+      "ownerName": "Maria Santos",
+      "ownerType": "Faculty",
+      "studentId": "FAC-0042",
+      "vehicleType": "Car",
+      "contactNumber": "09281234567",
+      "qrCode": "QR-V-2024-002",
+      "registeredAt": "2024-01-16T09:00:00.000Z",
+      "status": "Active"
+    },
+    {
+      "id": "V-2024-003",
+      "plateNumber": "DEF 9012",
+      "ownerName": "Pedro Reyes",
+      "ownerType": "Staff",
+      "studentId": "STF-0018",
+      "vehicleType": "Motorcycle",
+      "contactNumber": "09391234567",
+      "qrCode": "QR-V-2024-003",
+      "registeredAt": "2024-01-17T10:00:00.000Z",
+      "status": "Active"
+    }
+  ],
+  "parkingSlots": [
+    { "id": "PS-A01", "zone": "Zone A", "slotNumber": "A01", "vehicleType": "Car", "status": "Available", "occupiedBy": null, "occupiedAt": null },
+    { "id": "PS-A02", "zone": "Zone A", "slotNumber": "A02", "vehicleType": "Car", "status": "Occupied", "occupiedBy": "V-2024-002", "occupiedAt": "2024-01-20T07:30:00.000Z" },
+    { "id": "PS-A03", "zone": "Zone A", "slotNumber": "A03", "vehicleType": "Car", "status": "Available", "occupiedBy": null, "occupiedAt": null },
+    { "id": "PS-A04", "zone": "Zone A", "slotNumber": "A04", "vehicleType": "Car", "status": "Reserved", "occupiedBy": null, "occupiedAt": null },
+    { "id": "PS-B01", "zone": "Zone B", "slotNumber": "B01", "vehicleType": "Motorcycle", "status": "Occupied", "occupiedBy": "V-2024-001", "occupiedAt": "2024-01-20T08:00:00.000Z" },
+    { "id": "PS-B02", "zone": "Zone B", "slotNumber": "B02", "vehicleType": "Motorcycle", "status": "Available", "occupiedBy": null, "occupiedAt": null },
+    { "id": "PS-B03", "zone": "Zone B", "slotNumber": "B03", "vehicleType": "Motorcycle", "status": "Available", "occupiedBy": null, "occupiedAt": null },
+    { "id": "PS-B04", "zone": "Zone B", "slotNumber": "B04", "vehicleType": "Motorcycle", "status": "Occupied", "occupiedBy": "V-2024-003", "occupiedAt": "2024-01-20T07:45:00.000Z" },
+    { "id": "PS-C01", "zone": "Zone C", "slotNumber": "C01", "vehicleType": "Car", "status": "Available", "occupiedBy": null, "occupiedAt": null },
+    { "id": "PS-C02", "zone": "Zone C", "slotNumber": "C02", "vehicleType": "Car", "status": "Available", "occupiedBy": null, "occupiedAt": null }
+  ],
+  "parkingLogs": [
+    {
+      "id": "LOG-001",
+      "vehicleId": "V-2024-001",
+      "plateNumber": "ABC 1234",
+      "ownerName": "Juan dela Cruz",
+      "slotId": "PS-B01",
+      "slotNumber": "B01",
+      "zone": "Zone B",
+      "action": "Entry",
+      "timestamp": "2024-01-20T08:00:00.000Z",
+      "remarks": "QR Scanned"
+    },
+    {
+      "id": "LOG-002",
+      "vehicleId": "V-2024-002",
+      "plateNumber": "XYZ 5678",
+      "ownerName": "Maria Santos",
+      "slotId": "PS-A02",
+      "slotNumber": "A02",
+      "zone": "Zone A",
+      "action": "Entry",
+      "timestamp": "2024-01-20T07:30:00.000Z",
+      "remarks": "QR Scanned"
+    },
+    {
+      "id": "LOG-003",
+      "vehicleId": "V-2024-003",
+      "plateNumber": "DEF 9012",
+      "ownerName": "Pedro Reyes",
+      "slotId": "PS-B04",
+      "slotNumber": "B04",
+      "zone": "Zone B",
+      "action": "Entry",
+      "timestamp": "2024-01-20T07:45:00.000Z",
+      "remarks": "QR Scanned"
+    }
+  ]
+}

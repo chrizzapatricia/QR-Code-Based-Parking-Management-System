@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSU Parking Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🅿️</div>
+      <div class="logo-text">
+        <span class="logo-title">CSU PARK</span>
+        <span class="logo-sub">Management System</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">◈</span><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="vehicles">
+        <span class="nav-icon">◉</span><span>Vehicles</span>
+      </a>
+      <a href="#" class="nav-item" data-page="slots">
+        <span class="nav-icon">◧</span><span>Parking Slots</span>
+      </a>
+      <a href="#" class="nav-item" data-page="logs">
+        <span class="nav-icon">◫</span><span>Parking Logs</span>
+      </a>
+      <a href="#" class="nav-item" data-page="audit">
+        <span class="nav-icon">◈</span><span>Audit Log</span>
+      </a>
+      <a href="#" class="nav-item" data-page="scanner">
+        <span class="nav-icon">⬡</span><span>QR Scanner</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="server-status" id="serverStatus">
+        <span class="status-dot"></span>
+        <span>Server: Connecting...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="page-breadcrumb" id="pageBreadcrumb">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="live-clock" id="liveClock"></div>
+        <button class="export-btn" id="exportBtn" title="Export to CSV">⬇ Export CSV</button>
+        <button class="export-btn xml-btn" id="exportXmlBtn" title="Export XML Report">📄 Export XML</button>
+        <button class="export-btn maintenance-btn" id="maintenanceBtn" title="Run System Maintenance">⚙ Maintenance</button>
+      </div>
+    </header>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alertBanner" style="display:none"></div>
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Overview</h1>
+        <p>Real-time parking status at Caraga State University</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card accent-green">
+          <div class="stat-icon">🟢</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-available">—</div>
+            <div class="stat-label">Available Slots</div>
+          </div>
+        </div>
+        <div class="stat-card accent-red">
+          <div class="stat-icon">🔴</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-occupied">—</div>
+            <div class="stat-label">Occupied Slots</div>
+          </div>
+        </div>
+        <div class="stat-card accent-blue">
+          <div class="stat-icon">🔵</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total">—</div>
+            <div class="stat-label">Total Slots</div>
+          </div>
+        </div>
+        <div class="stat-card accent-yellow">
+          <div class="stat-icon">🚗</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-vehicles">—</div>
+            <div class="stat-label">Registered Vehicles</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone Overview -->
+      <div class="section-title">Zone Overview</div>
+      <div class="zone-grid" id="zoneGrid"></div>
+
+      <!-- Recent Logs -->
+      <div class="section-title">Recent Activity</div>
+      <div class="table-wrapper">
+        <table class="data-table" id="recentLogsTable">
+          <thead>
+            <tr><th>Time</th><th>Owner</th><th>Plate</th><th>Slot</th><th>Zone</th><th>Action</th></tr>
+          </thead>
+          <tbody id="recentLogsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VEHICLES PAGE -->
+    <section class="page" id="page-vehicles">
+      <div class="page-header">
+        <h1>Vehicle Registry</h1>
+        <p>Manage registered vehicles with QR codes</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" class="search-input" id="vehicleSearch" placeholder="🔍  Search vehicles...">
+        <button class="btn btn-primary" id="addVehicleBtn">+ Register Vehicle</button>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr><th>ID</th><th>Plate No.</th><th>Owner</th><th>Type</th><th>Vehicle</th><th>Contact</th><th>QR Code</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="vehiclesTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PARKING SLOTS PAGE -->
+    <section class="page" id="page-slots">
+      <div class="page-header">
+        <h1>Parking Slots</h1>
+        <p>Monitor and manage parking slot availability</p>
+      </div>
+      <div class="toolbar">
+        <select class="filter-select" id="slotZoneFilter">
+          <option value="">All Zones</option>
+          <option value="Zone A">Zone A</option>
+          <option value="Zone B">Zone B</option>
+          <option value="Zone C">Zone C</option>
+        </select>
+        <select class="filter-select" id="slotStatusFilter">
+          <option value="">All Status</option>
+          <option value="Available">Available</option>
+          <option value="Occupied">Occupied</option>
+          <option value="Reserved">Reserved</option>
+        </select>
+        <button class="btn btn-primary" id="addSlotBtn">+ Add Slot</button>
+      </div>
+      <div class="slots-visual" id="slotsVisual"></div>
+    </section>
+
+    <!-- LOGS PAGE -->
+    <section class="page" id="page-logs">
+      <div class="page-header">
+        <h1>Parking Logs</h1>
+        <p>Complete entry/exit audit trail</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" class="search-input" id="logsSearch" placeholder="🔍  Search logs...">
+        <button class="btn btn-outline" id="exportLogsBtn">⬇ Export Logs CSV</button>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr><th>Log ID</th><th>Timestamp</th><th>Owner</th><th>Plate No.</th><th>Slot</th><th>Zone</th><th>Action</th><th>Remarks</th></tr>
+          </thead>
+          <tbody id="logsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QR SCANNER PAGE -->
+    <section class="page" id="page-scanner">
+      <div class="page-header">
+        <h1>QR Scanner</h1>
+        <p>Scan vehicle QR code to log entry or exit</p>
+      </div>
+      <div class="scanner-layout">
+        <div class="scanner-card">
+          <div class="qr-display" id="qrDisplay">
+            <div class="qr-frame">
+              <div class="qr-corner tl"></div>
+              <div class="qr-corner tr"></div>
+              <div class="qr-corner bl"></div>
+              <div class="qr-corner br"></div>
+              <div class="qr-scan-line"></div>
+              <div class="qr-placeholder">
+                <span>⬡</span>
+                <p>Enter QR Code below</p>
+              </div>
+            </div>
+          </div>
+          <div class="scanner-input-group">
+            <input type="text" id="qrInput" class="qr-input" placeholder="Type or paste QR code (e.g. QR-V-2024-001)">
+            <button class="btn btn-primary" id="scanBtn">Scan</button>
+          </div>
+          <div class="scanner-result" id="scannerResult" style="display:none"></div>
+        </div>
+
+        <div class="scanner-side">
+          <div class="section-title">Select Parking Slot</div>
+          <select class="filter-select full-width" id="scanSlotSelect">
+            <option value="">— Choose a slot —</option>
+          </select>
+          <div class="scan-actions">
+            <button class="btn btn-green full-width" id="entryBtn" disabled>✓ Log Entry</button>
+            <button class="btn btn-red full-width" id="exitBtn" disabled>✕ Log Exit</button>
+          </div>
+          <div class="registered-vehicles-list">
+            <div class="section-title">Quick QR Reference</div>
+            <div id="qrReferenceList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- AUDIT LOG PAGE -->
+    <section class="page" id="page-audit">
+      <div class="page-header">
+        <h1>Audit Log</h1>
+        <p>Real-time system event trail from the Audit Service (Port 4000)</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" class="search-input" id="auditSearch" placeholder="🔍  Filter audit entries...">
+        <button class="btn btn-outline" id="refreshAuditBtn">↻ Refresh</button>
+        <span class="audit-status" id="auditServiceStatus"></span>
+      </div>
+      <div class="audit-stream" id="auditStream"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal Title</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

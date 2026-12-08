@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Generated at runtime (may contain local file paths)
+audit.log
+backups/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*

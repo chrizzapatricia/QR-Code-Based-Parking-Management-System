@@ -1,0 +1,18 @@
+{
+  "name": "csu-qr-parking-system",
+  "version": "1.0.0",
+  "description": "QR code-based parking management system for Caraga State University, with a json-server API, a custom Node.js Audit Service, XML/XSLT export, and automated backups.",
+  "main": "audit-server.js",
+  "scripts": {
+    "start": "concurrently -n API,AUDIT -c blue,green \"npm:api\" \"npm:audit\"",
+    "api": "json-server --watch db.json --port 3000",
+    "audit": "node audit-server.js",
+    "backup": "node backup.js"
+  },
+  "keywords": ["parking", "qr-code", "json-server", "nodejs", "xml", "xslt", "caraga-state-university"],
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "json-server": "0.17.4"
+  }
+}
