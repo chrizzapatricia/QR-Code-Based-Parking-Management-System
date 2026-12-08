@@ -88,7 +88,7 @@ npm run backup     # create a backup manually
 
 ## Developers
 
-- _Add your names here_
+- Mandap, Chrizza Patricia E.
 
 ## License
 
